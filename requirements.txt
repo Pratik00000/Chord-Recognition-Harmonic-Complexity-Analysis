@@ -1,0 +1,20 @@
+# Let-It-Be: multi-task chord recognition (CQT -> CNN)
+# Target: macOS, Python 3.9 (the .beatles venv)
+# Install:  source .beatles/bin/activate && pip install --upgrade pip && pip install -r requirements.txt
+#
+# Tested end to end (build_audio_dataset -> train -> predict -> webapp API) with:
+#   numpy 1.26.4, librosa 0.10.2.post1, soundfile 0.13.1, audioread 3.1.0, torch 2.8.0
+# Everything else (scipy, numba, scikit-learn, soxr, ...) is pulled in automatically by librosa/torch.
+# The web app (webapp.py) uses only the Python standard library.
+
+# Core numerics (librosa 0.10 is happiest on NumPy 1.x)
+numpy>=1.23,<2
+
+# Audio loading, CQT, resampling, beat tracking
+librosa>=0.10.1,<0.11
+soundfile>=0.12        # reads .wav / .flac (bundles libsndfile on macOS)
+audioread>=3.0         # fallback for .mp3 / .m4a (needs ffmpeg: brew install ffmpeg)
+
+# Model training / inference. 2.8 is the last torch release for Python 3.9;
+# the macOS wheels include Apple-silicon (MPS) GPU support.
+torch>=2.0,<2.9
